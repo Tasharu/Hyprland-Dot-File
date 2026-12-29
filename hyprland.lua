@@ -19,12 +19,22 @@ hl.monitor({
     mode     = "preferred",
     position = "9999x9999",
     scale    = "1.5",
+    disabled = true
 })
 
 
 hl.monitor({
   output = "HDMI-A-1",
-  mode = "3840x2160@60",
+  mode = "1920x1080@120",
+  position = "0x0",
+  scale = 1.5,
+  disabled = true
+})
+
+
+hl.monitor({
+  output = "DP-1",
+  mode = "1920x1080@240",
   position = "0x0",
   scale = 1.5,
 })
@@ -33,10 +43,12 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "alacritty"
+local terminal    = "kitty"
 local fileManager = "thunar"
 local menu        = "rofi -show drun"
-
+local browser     = "firefox"
+local genshin     = "flatpak run com.heroicgameslauncher.hgl"
+local steam       = "steam"
 
 -------------------
 ---- AUTOSTART ----
@@ -52,6 +64,7 @@ local menu        = "rofi -show drun"
    hl.exec_cmd("hyprpaper")
    hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
    hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'")
+   hl.exec_cmd("nm-applet")
 end)
 
 
@@ -212,6 +225,8 @@ hl.config({
 
 hl.config({
     misc = {
+        mouse_move_enables_dpms = true,
+        key_press_enables_dpms = true,
         force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
     },
@@ -270,11 +285,12 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("prismlauncher"))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("steam"))
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("heroic"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd(genshin))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("nero-umu"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + SHIFT + F", function()
     hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
 end)
@@ -381,4 +397,9 @@ hl.config({
     cursor = {
         default_monitor = "HDMI-A-1"
     }
+})
+hl.config({
+    xwayland = {
+        force_zero_scaling = true
+    },
 })
